@@ -1454,42 +1454,47 @@
        ============================================================ */
     const presentationItems = [
       {
-        id: "1QRJlPlGneP1lpGapX-ivftyj1U1rFIqB",
         title: "Game Development Seminar",
-        desc: "Slides from my latest game development seminar.",
-        tags: ["Game Dev", "Seminar"]
+        desc: "Slides from my latest game development seminar, designed in Canva.",
+        tags: ["Game Dev", "Seminar", "Canva"],
+        link: "https://canva.link/n7wsczu44ih0yf2",
+        linkLabel: "Open on Canva ↗"
+        // Add  embed: "https://www.canva.com/design/XXXX/YYYY/view?embed"  to view it in the popup instead of a new tab
       },
       {
-        id: "1imvsmcV_LMmcWdGcD9v7DYAVCDrRC0fV",
         title: "College Presentation",
         desc: "A presentation from my college days at Fellowship Baptist College.",
-        tags: ["College", "Presentation"]
+        tags: ["College", "Presentation"],
+        embed: "https://docs.google.com/presentation/d/1imvsmcV_LMmcWdGcD9v7DYAVCDrRC0fV/preview",
+        thumb: "https://drive.google.com/thumbnail?id=1imvsmcV_LMmcWdGcD9v7DYAVCDrRC0fV&sz=w1000",
+        link: "https://docs.google.com/presentation/d/1imvsmcV_LMmcWdGcD9v7DYAVCDrRC0fV/edit?usp=sharing",
+        linkLabel: "Open original ↗",
+        note: "Best viewed in the original PowerPoint — animations and layout may look different in this preview."
       }
     ];
-    function presentationEmbedUrl(id) {
-      return `https://docs.google.com/presentation/d/${id}/preview`;
-    }
-    function presentationOpenUrl(id) {
-      return `https://docs.google.com/presentation/d/${id}/edit?usp=sharing`;
+    function presentationClick(index) {
+      const item = presentationItems[index];
+      if (item.embed) openModal(item.embed);
+      else window.open(item.link, '_blank', 'noopener');
     }
     function renderPresentations() {
       const grid = document.getElementById('presentationsGrid');
-      grid.innerHTML = presentationItems.map(item => `
-        <div class="bg-raised border border-hairline rounded-xl overflow-hidden card-hover group">
-          <div onclick="openModal('${presentationEmbedUrl(item.id)}')" class="hover-sound click-sound relative aspect-video cursor-pointer overflow-hidden bg-raised2 sprocket flex items-center justify-center">
+      grid.innerHTML = presentationItems.map((item, index) => `
+        <div class="bg-raised border border-hairline rounded-xl overflow-hidden card-hover group flex flex-col">
+          <div onclick="presentationClick(${index})" class="hover-sound click-sound relative aspect-video cursor-pointer overflow-hidden bg-raised2 sprocket flex items-center justify-center">
             <span class="font-display font-bold text-2xl text-brand/70 px-6 text-center">${item.title}</span>
-            <img src="https://drive.google.com/thumbnail?id=${item.id}&sz=w1000" alt="${item.title}" loading="lazy" decoding="async" referrerpolicy="no-referrer"
-                 onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            ${item.thumb ? `<img src="${item.thumb}" alt="${item.title}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />` : ''}
             <div class="absolute inset-0 flex items-center justify-center bg-base/0 group-hover:bg-base/40 transition-colors">
               <span class="w-14 h-14 rounded-full bg-brand text-white flex items-center justify-center shadow-lg shadow-brand/30 opacity-90 group-hover:scale-110 transition-transform">${playIcon(6)}</span>
             </div>
           </div>
-          <div class="p-5">
+          <div class="p-5 flex flex-col flex-1">
             <h3 class="font-display font-semibold text-xl text-white mb-1">${item.title}</h3>
             <p class="text-sm text-muted mb-4">${item.desc}</p>
-            <div class="flex flex-wrap items-center justify-between gap-3">
+            ${item.note ? `<div class="flex gap-2 items-start rounded-lg border border-brand/40 bg-brand/10 px-3 py-2 mb-4 text-xs text-sky font-mono leading-relaxed"><span aria-hidden="true">ⓘ</span><span>${item.note}</span></div>` : ''}
+            <div class="mt-auto flex flex-wrap items-center justify-between gap-3">
               <div class="flex flex-wrap gap-2">${item.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-              <a href="${presentationOpenUrl(item.id)}" target="_blank" rel="noopener" class="click-sound hover-sound font-mono text-xs text-muted hover:text-brand transition-colors">Open in new tab ↗</a>
+              <a href="${item.link}" target="_blank" rel="noopener" class="click-sound hover-sound font-mono text-xs text-muted hover:text-brand transition-colors">${item.linkLabel}</a>
             </div>
           </div>
         </div>
