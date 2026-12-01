@@ -573,6 +573,7 @@
     <span class="text-muted self-center mr-2">JUMP TO →</span>
     <a href="#art-3d" class="tag hover:border-brand hover:text-brand">3D Models</a>
     <a href="#graphics" class="tag hover:border-brand hover:text-brand">Graphics &amp; Logos</a>
+    <a href="#presentations" class="tag hover:border-brand hover:text-brand">Presentations</a>
     <a href="#arts" class="tag hover:border-brand hover:text-brand">Art</a></div></div>
 
     <section id="art-3d" class="py-24 sm:py-32 border-b border-hairline relative overflow-hidden">
@@ -601,6 +602,16 @@
       <div id="graphicsGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6"></div>
       <h3 class="font-display font-semibold text-2xl mt-16 mb-8 text-white">Logos</h3>
       <div id="logosGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6"></div>
+    </div>
+  </section>
+
+    <section id="presentations" class="py-24 sm:py-32 border-b border-hairline relative overflow-hidden">
+    <div class="absolute -top-40 left-0 w-[30rem] h-[30rem] rounded-full bg-brand/10 blur-3xl pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 relative">
+      <p class="section-eyebrow font-mono text-xs uppercase mb-3">03:40 — Slides</p>
+      <h2 class="font-display font-bold text-4xl sm:text-5xl mb-2 text-white">Presentations</h2>
+      <p class="text-muted max-w-2xl mb-8">Decks I've designed and presented — click a card to flip through the slides.</p>
+      <div id="presentationsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8"></div>
     </div>
   </section>
 
@@ -1441,6 +1452,50 @@
     /* ============================================================
        GRAPHICS & ARTS RENDER
        ============================================================ */
+    const presentationItems = [
+      {
+        id: "1QRJlPlGneP1lpGapX-ivftyj1U1rFIqB",
+        title: "Game Development Seminar",
+        desc: "Slides from my latest game development seminar.",
+        tags: ["Game Dev", "Seminar"]
+      },
+      {
+        id: "1imvsmcV_LMmcWdGcD9v7DYAVCDrRC0fV",
+        title: "College Presentation",
+        desc: "A presentation from my college days at Fellowship Baptist College.",
+        tags: ["College", "Presentation"]
+      }
+    ];
+    function presentationEmbedUrl(id) {
+      return `https://docs.google.com/presentation/d/${id}/preview`;
+    }
+    function presentationOpenUrl(id) {
+      return `https://docs.google.com/presentation/d/${id}/edit?usp=sharing`;
+    }
+    function renderPresentations() {
+      const grid = document.getElementById('presentationsGrid');
+      grid.innerHTML = presentationItems.map(item => `
+        <div class="bg-raised border border-hairline rounded-xl overflow-hidden card-hover group">
+          <div onclick="openModal('${presentationEmbedUrl(item.id)}')" class="hover-sound click-sound relative aspect-video cursor-pointer overflow-hidden bg-raised2 sprocket flex items-center justify-center">
+            <span class="font-display font-bold text-2xl text-brand/70 px-6 text-center">${item.title}</span>
+            <img src="https://drive.google.com/thumbnail?id=${item.id}&sz=w1000" alt="${item.title}" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                 onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 flex items-center justify-center bg-base/0 group-hover:bg-base/40 transition-colors">
+              <span class="w-14 h-14 rounded-full bg-brand text-white flex items-center justify-center shadow-lg shadow-brand/30 opacity-90 group-hover:scale-110 transition-transform">${playIcon(6)}</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display font-semibold text-xl text-white mb-1">${item.title}</h3>
+            <p class="text-sm text-muted mb-4">${item.desc}</p>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2">${item.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+              <a href="${presentationOpenUrl(item.id)}" target="_blank" rel="noopener" class="click-sound hover-sound font-mono text-xs text-muted hover:text-brand transition-colors">Open in new tab ↗</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
     function renderGraphics() {
       const grid = document.getElementById('graphicsGrid');
       grid.innerHTML = graphicsItems.map((item, index) => `
@@ -1731,6 +1786,7 @@
     if (has('skillsGrid')) renderSkills();
     if (has('carouselContainer')) renderCarousel();
     if (has('graphicsGrid')) renderGraphics();
+    if (has('presentationsGrid')) renderPresentations();
     if (has('artsGrid')) renderArts();
     if (has('ytframe-hero-reel')) initYouTubePlayer('ytframe-hero-reel');
     document.querySelectorAll('#mobileNav a').forEach(a => a.addEventListener('click', closeMobileMenu));
